@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supermercado | Probador SOAP</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7f2;
+        color: #333;
+    }
+
+    /* ENCABEZADO */
+    header {
+        background: #16833b;
+        color: white;
+        padding: 25px 20px;
+    }
+
+    .encabezado {
+        max-width: 1100px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .logo span {
+        color: #ffe45c;
+    }
+
+    .subtitulo {
+        font-size: 13px;
+        margin-top: 5px;
+        color: #e0f2e5;
+    }
+
+    /* BANNER */
+    .banner {
+        background: #e4f4e7;
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    .banner h1 {
+        color: #176b35;
+        font-size: 27px;
+        margin-bottom: 10px;
+    }
+
+    .banner p {
+        color: #55745e;
+        font-size: 15px;
+    }
+
+    /* CONTENEDOR */
+    .contenedor {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    /* SERVICIO */
+    .servicio {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        border-left: 5px solid #16833b;
+    }
+
+    .servicio h2 {
+        color: #176b35;
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .enlaces {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .enlaces a {
+        color: #16833b;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .enlaces a:hover {
+        text-decoration: underline;
+    }
+
+    /* TARJETAS */
+    .tarjeta {
+        background: white;
+        border-radius: 13px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .titulo-seccion {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .numero {
+        background: #16833b;
+        color: white;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: bold;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 20px;
+        color: #176b35;
+    }
+
+    .descripcion {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 18px;
+        line-height: 1.5;
+    }
+
+    /* EDITOR XML */
+    textarea {
+        width: 100%;
+        min-height: 250px;
+        resize: vertical;
+        background: #1e293b;
+        color: #b9e6c5;
+        border: 2px solid #334155;
+        border-radius: 9px;
+        padding: 18px;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        outline: none;
+    }
+
+    textarea:focus {
+        border-color: #16833b;
+    }
+
+    /* BOTONES */
+    .botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+    }
+
+    button {
+        border: none;
+        padding: 13px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .btn-enviar {
+        background: #16833b;
+        color: white;
+    }
+
+    .btn-enviar:hover {
+        background: #11652d;
+    }
+
+    .btn-limpiar {
+        background: #e9ecef;
+        color: #444;
+    }
+
+    .btn-limpiar:hover {
+        background: #d6d9dc;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* RESPUESTA */
+    pre {
+        width: 100%;
+        min-height: 180px;
+        max-height: 500px;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #1e293b;
+        color: #b9e6c5;
+        border-radius: 9px;
+        padding: 18px;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .estado {
+        display: inline-block;
+        background: #e7f5e9;
+        color: #16833b;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    /* PIE DE PAGINA */
+    footer {
+        background: #176b35;
+        color: white;
+        text-align: center;
+        padding: 23px;
+        margin-top: 50px;
+        font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+        header {
+            text-align: center;
+        }
+
+        .encabezado {
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 23px;
+        }
+
+        .banner h1 {
+            font-size: 22px;
+        }
+
+        .contenedor {
+            padding: 0 12px;
+            margin-top: 20px;
+        }
+
+        .tarjeta {
+            padding: 17px;
+        }
+
+        .titulo-seccion h2 {
+            font-size: 17px;
+        }
+
+        textarea {
+            min-height: 280px;
+            font-size: 11px;
+            padding: 12px;
+        }
+
+        pre {
+            font-size: 11px;
+            padding: 12px;
+        }
+
+        .botones {
+            flex-direction: column;
+        }
+
+        button {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+    <div class="encabezado">
+        <div>
+            <div class="logo">SUPER<span>MERCADO</span></div>
+            <p class="subtitulo">Sistema de administración y servicios</p>
+        </div>
+    </div>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <h1>Panel de comunicación SOAP</h1>
+    <p>Prueba y consulta los servicios de nuestro supermercado.</p>
+</section>
+
+<main class="contenedor">
+
+    <!-- INFORMACIÓN DEL SERVICIO -->
+    <section class="servicio">
+        <h2>Servicio SOAP de la tienda</h2>
+
+        <div class="enlaces">
+            <a href="TiendaService">Abrir servicio</a>
+            <a href="TiendaService?wsdl">Consultar WSDL</a>
+        </div>
+    </section>
+
+    <!-- PEDIDO -->
+    <section class="tarjeta">
+
+        <div class="titulo-seccion">
+            <span class="numero">1</span>
+            <h2>Crear pedido SOAP</h2>
+        </div>
+
+        <p class="descripcion">
+            Escribe dentro del Body la operación que deseas ejecutar.
+            Luego presiona el botón para enviar la solicitud al servidor.
+        </p>
+
+        <textarea id="pedido" spellcheck="false"></textarea>
+
+        <div class="botones">
+            <button class="btn-enviar" id="btnEnviar" onclick="enviar()">
+                Enviar pedido
+            </button>
+
+            <button class="btn-limpiar" onclick="limpiar()">
+                Restaurar sobre vacío
+            </button>
+        </div>
+
+    </section>
+
+    <!-- RESPUESTA -->
+    <section class="tarjeta">
+
+        <div class="titulo-seccion">
+            <span class="numero">2</span>
+            <h2>Respuesta del servicio</h2>
+        </div>
+
+        <p class="descripcion">
+            Aquí aparecerá la respuesta HTTP del servidor SOAP,
+            incluyendo el contenido XML recibido.
+        </p>
+
+        <span class="estado">Respuesta del servidor</span>
+
+        <pre id="respuesta">Aún no hay respuesta.</pre>
+
+    </section>
+
+</main>
+
+<!-- PIE -->
+<footer>
+    <p>Supermercado | Sistema de comunicación SOAP</p>
+</footer>
+
+<script>
+
+    var sobreVacio =
+        '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"\n' +
+        '               xmlns:ws="http://ws.tienda.uss.cl/">\n' +
+        '  <soap:Body>\n' +
+        '    <!-- escribe aqui la operacion -->\n' +
+        '  </soap:Body>\n' +
+        '</soap:Envelope>';
+
+    // RESTAURAR SOBRE SOAP
+    function limpiar() {
+        document.getElementById('pedido').value = sobreVacio;
+        document.getElementById('respuesta').textContent =
+            'Aún no hay respuesta.';
+    }
+
+    // ENVIAR SOLICITUD SOAP
+    async function enviar() {
+
+        var salida = document.getElementById('respuesta');
+        var boton = document.getElementById('btnEnviar');
+
+        salida.textContent = 'Enviando solicitud al servidor...';
+        boton.disabled = true;
+        boton.textContent = 'Enviando...';
+
+        try {
+
+            var r = await fetch('TiendaService', {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'text/xml; charset=utf-8',
+                    'SOAPAction': '""'
+                },
+
+                body: document.getElementById('pedido').value
+            });
+
+            var texto = await r.text();
+
+            salida.textContent =
+                'HTTP ' + r.status + '\n\n' + ordenar(texto);
+
+        } catch (e) {
+
+            salida.textContent =
+                'No se pudo conectar con el servicio: ' + e;
+
+        } finally {
+
+            boton.disabled = false;
+            boton.textContent = 'Enviar pedido';
+
+        }
+    }
+
+    // ORDENAR RESPUESTA XML
+    function ordenar(xml) {
+
+        var nivel = 0;
+
+        return xml.replace(/>\s*</g, '>\n<')
+            .split('\n')
+            .map(function(linea) {
+
+                if (/^<\//.test(linea)) {
+                    nivel--;
+                }
+
+                var texto =
+                    '  '.repeat(Math.max(nivel, 0)) + linea;
+
+                if (
+                    /^<[^!?\/]/.test(linea) &&
+                    !/\/>$/.test(linea) &&
+                    !/<\//.test(linea)
+                ) {
+                    nivel++;
+                }
+
+                return texto;
+
+            })
+            .join('\n');
+    }
+
+    // INICIALIZAR
+    limpiar();
+
+</script>
+
+</body>
+</html>
